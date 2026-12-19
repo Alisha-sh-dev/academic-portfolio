@@ -1,0 +1,17 @@
+# Core data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization (EDA data products)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# MongoDB (Task 11 - semi-structured fraud pattern analysis)
+pymongo>=4.5.0
+
+# PostgreSQL (local prototype / Docker development environment)
+psycopg2-binary>=2.9.0
+sqlalchemy>=2.0.0
+
+# Environment / configuration
+python-dotenv>=1.0.0

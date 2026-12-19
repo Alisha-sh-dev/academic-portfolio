@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # 1. The Storage Layer (PostgreSQL)
+  postgres:
+    image: postgres:15
+    container_name: project_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: projectdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # 2. The Query Engine (Trino)
+  trino:
+    image: trinodb/trino:latest
+    container_name: project_trino
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./catalog:/etc/trino/catalog
+    depends_on:
+      - postgres
+
+  # 3. The NoSQL Database (MongoDB)
+  mongodb:
+    image: mongo:latest
+    container_name: project_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+volumes:
+  pgdata:
+  mongodata:
